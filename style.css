@@ -1,0 +1,146 @@
+/* --------------------------
+   Base layout & font setup
+--------------------------- */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #f2f4f8;
+    color: #222;
+    margin: 0;
+    padding: 0;
+    line-height: 1.8;
+  }
+  
+  /* --------------------------
+     Header
+  --------------------------- */
+  header {
+    background-color: #283e4a;
+    color: #fff;
+    text-align: center;
+    padding: 30px 15px;
+    border-bottom: 4px solid #00b4d8;
+  }
+  
+  header h1 {
+    margin: 0;
+    font-size: 2em;
+    letter-spacing: 1px;
+  }
+  
+  header p {
+    margin-top: 10px;
+    font-size: 0.95em;
+  }
+  
+  header a {
+    color: #caf0f8;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  header a:hover {
+    text-decoration: underline;
+  }
+  
+  /* --------------------------
+     Main layout
+  --------------------------- */
+  main {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  
+  /* --------------------------
+     Sections & titles
+  --------------------------- */
+  section {
+    padding: 25px 20px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  section:last-child {
+    border-bottom: none;
+  }
+  
+  h2 {
+    color: #0077b6;
+    border-left: 5px solid #0077b6;
+    padding-left: 10px;
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  article h3 {
+    margin: 10px 0 4px;
+    color: #333;
+    font-size: 1.05em;
+  }
+  
+  article p {
+    margin: 0 0 10px 0;
+    font-size: 0.95em;
+    color: #555;
+  }
+  
+  /* --------------------------
+     Skills section
+  --------------------------- */
+  .skills {
+    background-color: #f8fafc;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .skill-list span {
+    background-color: #00b4d8;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: background-color 0.3s;
+  }
+  
+  .skill-list span:hover {
+    background-color: #0077b6;
+  }
+  
+  /* --------------------------
+     Footer
+  --------------------------- */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 30px;
+  }
+  
+  /* --------------------------
+     Responsive design
+  --------------------------- */
+  @media (max-width: 600px) {
+    main {
+      margin: 20px 10px;
+      padding: 10px;
+    }
+    header h1 {
+      font-size: 1.5em;
+    }
+    .skill-list {
+      justify-content: center;
+    }
+  }
+  
