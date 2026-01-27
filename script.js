@@ -2,9 +2,7 @@ class ResumeApp {
     constructor() {
         // آدرس بک‌اند (ngrok)
         this.backendUrl = 'https://nonpalpable-unpetrified-carman.ngrok-free.dev';
-
         this.onlineCount = 1;
-        this.apiOnline = false;
 
         console.log('🚀 Resume App Initialized');
         console.log('📡 Backend URL:', this.backendUrl);
@@ -14,9 +12,6 @@ class ResumeApp {
 
     async init() {
         console.log('🔧 Initializing application...');
-
-        // تست اتصال اولیه
-        await this.testConnection();
 
         // تنظیم فرم درخواست
         this.setupProjectForm();
@@ -28,38 +23,6 @@ class ResumeApp {
         setInterval(() => {
             this.updateOnlineCount();
         }, 10000);
-    }
-
-    // ---------------- API CONNECTION TEST ----------------
-    async testConnection() {
-        try {
-            console.log('🔄 Testing backend connection...');
-
-            const response = await fetch(`${this.backendUrl}/health`, {
-                method: 'GET',
-                headers: { 'Accept': 'application/json' },
-                cache: 'no-store'
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-
-            const data = await response.json();
-            console.log('✅ Backend is reachable:', data);
-
-            this.apiOnline = true;
-            this.updateAPIIndicator('online');
-            return true;
-
-        } catch (error) {
-            console.warn('⚠️ Health check failed:', error.message);
-
-            // وضعیت رو فوراً offline نکن
-            this.apiOnline = false;
-            this.updateAPIIndicator('offline');
-            return false;
-        }
     }
 
     // ---------------- ONLINE USERS ----------------
@@ -83,35 +46,19 @@ class ResumeApp {
             this.onlineCount = data.online_count || 1;
             this.updateOnlineDisplay(this.onlineCount);
 
-            // اگر این endpoint جواب داد → API آنلاین
-            this.apiOnline = true;
-            this.updateAPIIndicator('online');
-
         } catch (error) {
             console.warn('⚠️ Online count failed:', error.message);
-
-            // fallback بدون تغییر وضعیت API
+            // fallback: مقدار قبلی
             this.updateOnlineDisplay(this.onlineCount || 1);
         }
     }
 
-    // ---------------- UI UPDATES ----------------
+    // ---------------- UI ----------------
     updateOnlineDisplay(count) {
         const element = document.getElementById('online-count');
         if (element) {
             element.textContent = count;
         }
-    }
-
-    updateAPIIndicator(status) {
-        const element = document.getElementById('api-status');
-        if (!element) return;
-
-        element.textContent = status === 'online' ? 'Online' : 'Offline';
-        element.className =
-            status === 'online' ? 'status-online' : 'status-offline';
-
-        console.log('📊 API Status:', status);
     }
 
     // ---------------- PROJECT FORM ----------------
@@ -171,9 +118,6 @@ class ResumeApp {
                     this.updateOnlineDisplay(result.online_count);
                 }
 
-                this.apiOnline = true;
-                this.updateAPIIndicator('online');
-
             } catch (error) {
                 console.error('❌ Submission failed:', error.message);
                 alert('❌ Failed to submit project request');
@@ -185,12 +129,8 @@ class ResumeApp {
     }
 }
 
-// ---------------- APP START ----------------
+// ---------------- START APP ----------------
 document.addEventListener('DOMContentLoaded', () => {
     console.log('📄 DOM loaded');
     window.app = new ResumeApp();
-
-    console.log('💡 Debug helpers:');
-    console.log('  app.testConnection()');
-    console.log('  app.updateOnlineCount()');
 });
