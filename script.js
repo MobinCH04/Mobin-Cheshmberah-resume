@@ -3,7 +3,7 @@
 class ResumeApp {
     constructor() {
         // Backend configuration
-        this.backendUrl = 'http://localhost:8000';
+        this.backendUrl = 'https://nonpalpable-unpetrified-carman.ngrok-free.dev';
         this.ws = null;
         this.onlineCount = 0;
         this.isAdmin = false;
