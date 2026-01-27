@@ -1,103 +1,77 @@
-// frontend/script.js
-class ResumeApp {
-    constructor() {
-        this.backendUrl = 'http://localhost:8000';  // آدرس FastAPI
-        this.ws = null;
-        this.init();
-    }
 
-    async init() {
-        this.setupWebSocket();
-        this.setupProjectForm();
-        this.updateOnlineCount();
-    }
+<!-- بعد از بخش Skills و قبل از footer اضافه کنید: -->
 
-    setupWebSocket() {
-        const wsUrl = `ws://localhost:8000/ws`;
-        this.ws = new WebSocket(wsUrl);
+<section id="project-request">
+    <h2>📋 درخواست پروژه</h2>
+    <p>برای همکاری در پروژه‌های نرم‌افزاری فرم زیر را پر کنید:</p>
+    
+    <form id="project-request-form">
+        <div>
+            <label for="name">نام کامل:</label>
+            <input type="text" id="name" required placeholder="نام و نام خانوادگی">
+        </div>
+        
+        <div>
+            <label for="email">ایمیل:</label>
+            <input type="email" id="email" required placeholder="example@gmail.com">
+        </div>
 
-        this.ws.onmessage = (event) => {
-            const data = JSON.parse(event.data);
-            if (data.type === 'online_count') {
-                this.updateOnlineDisplay(data.count);
-            }
-        };
+        
+        <div>
+            <label for="project-type">نوع پروژه:</label>
+            <select id="project-type" required>
+                <option value="">انتخاب کنید</option>
+                <option value="web">وبسایت</option>
+                <option value="mobile">اپلیکیشن موبایل</option>
+                <option value="desktop">نرم‌افزار دسکتاپ</option>
+                <option value="api">API توسعه</option>
+                <option value="other">سایر</option>
+            </select>
+        </div>
+        
+        <div>
 
-        this.ws.onerror = (error) => {
-            console.log('WebSocket error, using REST API fallback');
-            this.fetchOnlineCountPeriodically();
-        };
-    }
+            <label for="budget">بودجه پیشنهادی (تومان):</label>
+            <input type="text" id="budget" placeholder="مثلاً: ۵-۱۰ میلیون">
+        </div>
+        
+        <div>
+            <label for="timeline">زمان‌بندی:</label>
+            <input type="text" id="timeline" placeholder="مثلاً: ۱-۲ ماه">
+        </div>
+        
+        <div>
+            <label for="experience-level">سطح تجربه شما:</label>
+            <select id="experience-level">
+                <option value="beginner">مبتدی</option>
+                <option value="intermediate" selected>متوسط</option>
 
-    async fetchOnlineCountPeriodically() {
-        setInterval(async () => {
-            try {
-                const response = await fetch(`${this.backendUrl}/api/online-count`);
-                const data = await response.json();
-                this.updateOnlineDisplay(data.online_count);
-            } catch (error) {
-                this.updateOnlineDisplay('N/A');
-            }
-        }, 5000);
-    }
+                <option value="advanced">حرفه‌ای</option>
+            </select>
+        </div>
+        
+        <div>
+            <label for="description">توضیحات پروژه:</label>
+            <textarea id="description" rows="4" required placeholder="هدف پروژه، ویژگی‌های مورد نیاز، تکنولوژی‌های مد نظر..."></textarea>
+        </div>
+        
+        <button type="submit">ارسال درخواست</button>
+    </form>
+</section>
 
-    updateOnlineDisplay(count) {
-        const displayElement = document.getElementById('online-count');
-        if (displayElement) {
-            displayElement.textContent = count;
-        }
-    }
+<section id="online-users">
+    <h2>👥 کاربران آنلاین</h2>
+    <p>تعداد افراد در حال مشاهده این رزومه: 
 
-    async updateOnlineCount() {
-        try {
-            const response = await fetch(`${this.backendUrl}/api/online-count`);
-            const data = await response.json();
-            this.updateOnlineDisplay(data.online_count);
-        } catch (error) {
-            console.log('Could not fetch online count');
-        }
-    }
+<strong id="online-count">در حال دریافت...</strong></p>
+</section>
 
-    setupProjectForm() {
-        const form = document.getElementById('project-request-form');
-        if (!form) return;
+<!-- اضافه کردن لینک به پنل ادمین (اختیاری) -->
+<section style="text-align: center; background: #f8f9fa; padding: 20px;">
+    <a href="http://localhost:8000/admin" target="_blank" style="color: #0077b6;">
+        مشاهده پنل مدیریت درخواست‌ها
+    </a>
+</section>
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const formData = {
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                project_type: document.getElementById('project-type').value,
-                budget: document.getElementById('budget').value,
-                timeline: document.getElementById('timeline').value,
-                description: document.getElementById('description').value,
-                experience_level: document.getElementById('experience-level').value
-            };
-
-            try {
-                const response = await fetch(`${this.backendUrl}/api/project-requests`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(formData)
-                });
-
-                if (response.ok) {
-                    alert('درخواست شما با موفقیت ثبت شد!');
-                    form.reset();
-                } else {
-                    alert('خطا در ثبت درخواست. لطفاً دوباره تلاش کنید.');
-                }
-            } catch (error) {
-                alert('خطا در ارتباط با سرور.');
-            }
-        });
-    }
-}
-
-// شروع برنامه وقتی صفحه لود شد
-document.addEventListener('DOMContentLoaded', () => {
-    new ResumeApp();
-});
+<!-- اضافه کردن script.js -->
+<script src="script.js"></script>
