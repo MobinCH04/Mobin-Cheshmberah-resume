@@ -1,75 +1,103 @@
-<!DOCTYPE html>
-<html lang="fa">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Resume - Mobin Cheshmberah</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <h1>Mobin Cheshmberah</h1>
-    <p>
-      Email: <strong>mobinch142@gmail.com</strong><br />
-      GitHub: <a href="https://github.com/MobinCH04" target="_blank" rel="noopener">github.com/MobinCH04</a>
-    </p>
-  </header>
+// frontend/script.js
+class ResumeApp {
+    constructor() {
+        this.backendUrl = 'http://localhost:8000';  // آدرس FastAPI
+        this.ws = null;
+        this.init();
+    }
 
-  <section aria-labelledby="summary">
-    <h2 id="summary">Summary</h2>
-    <p>
-      I am a <strong>Back-End Developer</strong> with nearly two years of experience in designing and implementing web-based systems using the <strong>Spring Boot</strong> framework. 
-      I have contributed to several projects, including:
-    </p>
-    <ul>
-      <li>Airline Ticketing System (<em>FlySky724</em>)</li>
-      <li>Insurance Platform</li>
-      <li>Intercity Transportation Management System (Company-Specific)</li>
-    </ul>
-    <p>
-      I am passionate about deepening my knowledge of software architecture and scalable system design.
-    </p>
-  </section>
+    async init() {
+        this.setupWebSocket();
+        this.setupProjectForm();
+        this.updateOnlineCount();
+    }
 
-  <section aria-labelledby="education">
-    <h2 id="education">Education</h2>
-    <article>
-      <h3>Computer Engineering – Shahid Chamran University of Ahvaz (2021 – Present)</h3>
-    </article>
-  </section>
+    setupWebSocket() {
+        const wsUrl = `ws://localhost:8000/ws`;
+        this.ws = new WebSocket(wsUrl);
 
-  <section aria-labelledby="experience">
-    <h2 id="experience">Experience and Projects</h2>
-    <ul>
-      <li>
-        <strong>Airline Ticketing Website Support System (FlySky724)</strong><br />
-        Developed back-end systems for communication between the company and its agencies.
-      </li>
-      <li>
-        <strong>Insurance Platform</strong><br />
-        Designed an online insurance purchase system and implemented communication between the insurance company and its customers.
-      </li>
-      <li>
-        <strong>Intercity Transportation System (Company-Specific Project)</strong><br />
-        Fleet management, trip scheduling, and managerial reporting.
-      </li>
-    </ul>
-  </section>
+        this.ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            if (data.type === 'online_count') {
+                this.updateOnlineDisplay(data.count);
+            }
+        };
 
-  <section aria-labelledby="skills">
-    <h2 id="skills">Skills</h2>
-    <ul>
-      <li>Java / Spring Boot</li>
-      <li>RESTful API Development</li>
-      <li>Postman</li>
-      <li>Git & GitHub</li>
-      <li>SQL Databases</li>
-      <li>Docker</li>
-    </ul>
-  </section>
+        this.ws.onerror = (error) => {
+            console.log('WebSocket error, using REST API fallback');
+            this.fetchOnlineCountPeriodically();
+        };
+    }
 
-  <footer>
-    <p>© 2025 Mobin Cheshmberah</p>
-  </footer>
-</body>
-</html>
+    async fetchOnlineCountPeriodically() {
+        setInterval(async () => {
+            try {
+                const response = await fetch(`${this.backendUrl}/api/online-count`);
+                const data = await response.json();
+                this.updateOnlineDisplay(data.online_count);
+            } catch (error) {
+                this.updateOnlineDisplay('N/A');
+            }
+        }, 5000);
+    }
+
+    updateOnlineDisplay(count) {
+        const displayElement = document.getElementById('online-count');
+        if (displayElement) {
+            displayElement.textContent = count;
+        }
+    }
+
+    async updateOnlineCount() {
+        try {
+            const response = await fetch(`${this.backendUrl}/api/online-count`);
+            const data = await response.json();
+            this.updateOnlineDisplay(data.online_count);
+        } catch (error) {
+            console.log('Could not fetch online count');
+        }
+    }
+
+    setupProjectForm() {
+        const form = document.getElementById('project-request-form');
+        if (!form) return;
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                project_type: document.getElementById('project-type').value,
+                budget: document.getElementById('budget').value,
+                timeline: document.getElementById('timeline').value,
+                description: document.getElementById('description').value,
+                experience_level: document.getElementById('experience-level').value
+            };
+
+            try {
+                const response = await fetch(`${this.backendUrl}/api/project-requests`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    alert('درخواست شما با موفقیت ثبت شد!');
+                    form.reset();
+                } else {
+                    alert('خطا در ثبت درخواست. لطفاً دوباره تلاش کنید.');
+                }
+            } catch (error) {
+                alert('خطا در ارتباط با سرور.');
+            }
+        });
+    }
+}
+
+// شروع برنامه وقتی صفحه لود شد
+document.addEventListener('DOMContentLoaded', () => {
+    new ResumeApp();
+});
