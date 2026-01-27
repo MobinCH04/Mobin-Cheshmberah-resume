@@ -1,60 +1,568 @@
-/* اضافه کردن استایل برای فرم */
-#project-request-form {
-    max-width: 600px;
-    margin: 20px auto;
-    padding: 25px;
-    background: #f8fafc;
-    border-radius: 8px;
-    border: 1px solid #e5e7eb;
+
+/* --------------------------
+   Base Styles & Variables
+--------------------------- */
+:root {
+  --primary-color: #0077b6;
+  --secondary-color: #00b4d8;
+  --accent-color: #ff6b6b;
+  --dark-color: #283e4a;
+  --light-color: #f2f4f8;
+  --text-color: #333;
+  --text-light: #666;
+  --border-color: #e5e7eb;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
 }
 
-#project-request-form div {
-    margin-bottom: 15px;
+* {
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
 }
 
-#project-request-form label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 600;
-    color: #374151;
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--light-color);
+  color: var(--text-color);
+  line-height: 1.7;
+  padding: 0;
+  margin: 0;
 }
 
-#project-request-form input,
-#project-request-form select,
-#project-request-form textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #d1d5db;
-    border-radius: 4px;
-    font-size: 16px;
-    font-family: inherit;
+/* --------------------------
+   Header
+--------------------------- */
+header {
+  background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+  color: white;
+  text-align: center;
+
+  padding: 50px 20px 40px;
+  position: relative;
+  overflow: hidden;
 }
 
-#project-request-form button {
-    background: #0077b6;
-    color: white;
-    border: none;
-    padding: 12px 30px;
-    border-radius: 4px;
-    font-size: 16px;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 10px;
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
 }
 
-#project-request-form button:hover {
-    background: #005885;
+header h1 {
+  font-size: 2.8em;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  font-weight: 700;
+
 }
 
-/* استایل بخش کاربران آنلاین */
-#online-users {
-    text-align: center;
-    background: #e8f4f8;
-    border-radius: 8px;
-    margin: 20px 0;
+.contact-info {
+  font-size: 1.1em;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.contact-info i,
+.online-status i {
+  margin-right: 8px;
+  width: 20px;
+}
+
+.contact-info a {
+  color: #caf0f8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.contact-info a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.online-status {
+  background: rgba(255, 255, 255, 0.1);
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.95em;
+  margin-top: 10px;
+  backdrop-filter: blur(10px);
 }
 
 #online-count {
-    font-size: 24px;
-    color: #28a745;
+  font-weight: bold;
+  color: #90e0ef;
+  font-size: 1.2em;
+}
+
+/* --------------------------
+   Main Content Container
+--------------------------- */
+main, section {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+section {
+  background: white;
+  border-radius: 12px;
+  padding: 35px 30px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+section:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 
+
+0.12);
+}
+
+/* --------------------------
+   Section Headers
+--------------------------- */
+h2 {
+  color: var(--primary-color);
+  border-left: 5px solid var(--secondary-color);
+  padding-left: 15px;
+  font-size: 1.6em;
+  margin-bottom: 25px;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+}
+
+h2 i {
+  margin-right: 12px;
+
+  font-size: 1.2em;
+}
+
+h3 {
+  color: var(--dark-color);
+  font-size: 1.25em;
+  margin: 10px 0 5px;
+}
+
+h4 {
+  color: var(--text-color);
+  font-size: 1.1em;
+  margin-bottom: 10px;
+}
+
+/* --------------------------
+   Summary Section
+--------------------------- */
+#summary p {
+  margin-bottom: 15px;
+  font-size: 1.05em;
+
+}
+
+#summary ul {
+  padding-left: 25px;
+  margin: 15px 0;
+}
+
+#summary li {
+  margin-bottom: 8px;
+  position: relative;
+}
+
+/* --------------------------
+   Education Section
+--------------------------- */
+.institution {
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+.duration {
+  color: var(--text-light);
+  font-size: 0.95em;
+  margin-top: 5px;
+}
+
+.duration i {
+  margin-right: 5px;
+}
+
+/* --------------------------
+   Experience & Projects
+--------------------------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.project-card {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--secondary-color);
+}
+
+.project-desc {
+  color: var(--text-light);
+  margin: 10px 0 15px;
+  font-size: 0.95em;
+}
+
+.tech-tags {
+  display: flex;
+
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.tech-tags span {
+  background: var(--primary-color);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+/* --------------------------
+   Skills Section
+--------------------------- */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.skill-category {
+  background: #f8fafc;
+  padding: 25px;
+  border-radius: 10px;
+  border-left: 4px solid var(--secondary-color);
+}
+
+.skill-category ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.skill-category li {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+
+}
+
+.skill-category i {
+  color: var(--success-color);
+  margin-right: 10px;
+  font-size: 0.9em;
+}
+
+/* --------------------------
+   Project Request Form
+--------------------------- */
+#project-request {
+  background: linear-gradient(135deg, #f8fafc, #f0f7ff);
+}
+
+.form-description {
+  color: var(--text-light);
+  margin-bottom: 30px;
+  font-size: 1.05em;
+}
+
+
+#project-request-form {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+
+  color: var(--dark-color);
+}
+
+.form-group label i {
+  margin-right: 8px;
+  color: var(--primary-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: var(--transition);
+  background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 8px;
+
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 119, 182, 0.3);
+}
+
+.submit-btn i {
+  margin-right: 10px;
+}
+
+.form-note {
+  text-align: center;
+
+  margin-top: 15px;
+  color: var(--text-light);
+  font-size: 0.9em;
+}
+
+/* --------------------------
+   Admin Section
+--------------------------- */
+.admin-btn {
+  display: inline-block;
+  background: var(--dark-color);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+  margin-top: 10px;
+}
+
+.admin-btn:hover {
+
+  background: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.admin-btn i {
+  margin-right: 8px;
+}
+
+/* --------------------------
+   Footer
+--------------------------- */
+footer {
+  background: var(--dark-color);
+  color: white;
+  padding: 50px 20px 30px;
+  margin-top: 60px;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h4 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 1.2em;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.social-links a {
+  color: #caf0f8;
+
+  text-decoration: none;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+}
+
+.social-links a:hover {
+  color: white;
+  transform: translateX(5px);
+}
+
+.social-links i {
+  margin-right: 10px;
+  font-size: 1.2em;
+}
+
+#api-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: 600;
+
+}
+
+.status-online {
+  background: rgba(40, 167, 69, 0.2);
+  color: #90e0ef;
+}
+
+.status-offline {
+  background: rgba(220, 53, 69, 0.2);
+  color: #ff9e9e;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9em;
+}
+
+.powered-by {
+  margin-top: 10px;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+/* --------------------------
+   Responsive Design
+--------------------------- */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2.2em;
+  }
+  
+  section {
+    padding: 25px 20px;
+    margin: 30px 15px;
+  }
+  
+  .project-grid {
+    grid-template-columns: 1fr;
+
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .skills-container {
+    grid-template-columns: 1fr;
+  }
+  
+  h2 {
+    font-size: 1.4em;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 40px 15px 30px;
+  }
+  
+  header h1 {
+
+    font-size: 1.8em;
+  }
+  
+  .online-status {
+    font-size: 0.85em;
+    padding: 8px 15px;
+  }
+  
+  .submit-btn {
+    padding: 14px 20px;
+    font-size: 1em;
+  }
+}
+
+/* Animation for online count */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.online-update {
+  animation: pulse 0.5s ease;
+}
+
+/* Form validation styles */
+input:invalid,
+select:invalid,
+textarea:invalid {
+  border-color: var(--accent-color);
+}
+
+input:valid,
+select:valid,
+textarea:valid {
+  border-color: var(--success-color);
 }
